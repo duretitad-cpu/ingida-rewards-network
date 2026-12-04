@@ -1,5 +1,5 @@
 # Website refresh
-- [ ] Replace prize social sharing buttons with follow icons; add editable inventory sticker fields and transparent PNG save/copy/share.
+- [x] Replace the Quest sticker and sharing controls with social icons; block duplicate phone numbers from claiming twice and verify both flows.
 - [ ] Remove duplicate prize instructions and public operator account creation.
 - [ ] Secure role checks, invitations, reward recovery and game settings; update NFC to direct validated CRM submission.
 - [ ] Verify updated flows and record any remaining security limitations.

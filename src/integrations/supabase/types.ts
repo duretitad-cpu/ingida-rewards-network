@@ -22,6 +22,7 @@ export type Database = {
           id: string
           invited_by: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -53,6 +54,7 @@ export type Database = {
           sticker_hashtag: string
           sticker_title: string
         }
+        ComputedFields: never
         Insert: {
           code_prefix?: string
           created_at?: string
@@ -96,6 +98,7 @@ export type Database = {
           id: string
           item_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string | null
           assigned_name?: string
@@ -146,6 +149,7 @@ export type Database = {
           tap_count: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           capture_mode?: boolean
           card_key: string
@@ -191,6 +195,7 @@ export type Database = {
           notes: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           card_id: string
           company?: string
@@ -234,6 +239,7 @@ export type Database = {
           used_at: string | null
           used_by: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -257,6 +263,7 @@ export type Database = {
           id: string
           rewards_enabled: boolean
         }
+        ComputedFields: never
         Insert: {
           id?: string
           rewards_enabled?: boolean
@@ -273,6 +280,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -300,6 +308,7 @@ export type Database = {
           status: string
           wants_alerts: boolean | null
         }
+        ComputedFields: never
         Insert: {
           business_name?: string
           city?: string
@@ -354,7 +363,7 @@ export type Database = {
       }
       is_operator: { Args: { _user_id: string }; Returns: boolean }
       quest_prize_preview: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           description: string
           image: string

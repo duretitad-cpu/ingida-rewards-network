@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { Instagram, Linkedin, Music2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatEthiopianPhone } from "@/lib/phone";
+import { questSignupOutcome } from "@/lib/quest-schema";
+import { SocialLinks } from "@/components/brand/social-links";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -166,7 +168,11 @@ function Index() {
             onDone={(res) => { setResult(res); setRewardsEnabled(res.rewardsEnabled); go("done"); }}
           />
         )}
-        {step === "done" && result && (result.rewardsEnabled ? <Reward result={result} /> : <ThankYouSocials />)}
+        {step === "done" && result && (
+          questSignupOutcome(result) === "duplicate" ? <DuplicateSignupSocials />
+            : result.rewardsEnabled ? <Reward result={result} />
+              : <ThankYouSocials />
+        )}
 
         {step === "bye" && (
           <section className="flex flex-1 flex-col justify-center gap-6 py-8 text-center">
@@ -179,6 +185,17 @@ function Index() {
         <footer className="pt-3 text-center text-[11px] text-muted-foreground">Made in Addis Ababa · ingida.com</footer>
       </div>
     </main>
+  );
+}
+
+function DuplicateSignupSocials() {
+  return (
+    <section role="status" className="flex flex-1 flex-col items-center justify-center gap-5 py-8 text-center animate-in fade-in duration-500">
+      <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Already Registered</p>
+      <h2 className="font-serif text-4xl font-normal leading-[0.95] text-primary">This Phone Number Has Already Signed Up.</h2>
+      <p className="max-w-xs text-sm text-muted-foreground">Each phone number can claim one reward. No additional code has been issued.</p>
+      <SocialLinks />
+    </section>
   );
 }
 
