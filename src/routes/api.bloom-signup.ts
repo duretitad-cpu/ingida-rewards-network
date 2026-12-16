@@ -11,38 +11,10 @@ const signupSchema = z.object({
     .regex(/^\+?[0-9 ()-]+$/),
 });
 
-async function tokenMatches(expectedToken: string, providedToken: string) {
-  const encoder = new TextEncoder();
-  const [expectedHash, providedHash] = await Promise.all([
-    crypto.subtle.digest("SHA-256", encoder.encode(expectedToken)),
-    crypto.subtle.digest("SHA-256", encoder.encode(providedToken)),
-  ]);
-  const expectedBytes = new Uint8Array(expectedHash);
-  const providedBytes = new Uint8Array(providedHash);
-  let mismatch = expectedToken.length ^ providedToken.length;
-  for (let i = 0; i < expectedBytes.length; i++) {
-    mismatch |= expectedBytes[i]! ^ providedBytes[i]!;
-  }
-  return mismatch === 0;
-}
-
 export const Route = createFileRoute("/api/bloom-signup")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const expectedToken = process.env.BLOOM_CRM_SYNC_TOKEN;
-        const authorization = request.headers.get("authorization") ?? "";
-        const providedToken = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
-
-        if (!expectedToken || expectedToken.length < 32) {
-          console.error("Bloom CRM sync is not configured");
-          return Response.json({ error: "Signup capture is unavailable." }, { status: 503 });
-        }
-
-        if (!(await tokenMatches(expectedToken, providedToken))) {
-          return Response.json({ error: "Unauthorized." }, { status: 401 });
-        }
-
         let body: unknown;
         try {
           body = await request.json();

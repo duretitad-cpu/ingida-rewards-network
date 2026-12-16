@@ -27,6 +27,6 @@ npm run dev
 
 ## Bloom CRM integration
 
-The Bloom quiz posts signups to `/api/bloom-signup`, where they are stored in the operator CRM with source `bloom`. Configure `BLOOM_CRM_SYNC_TOKEN` as a server-side secret in both projects, using the same random value of at least 32 characters. In Bloom, also set the server-side `BLOOM_CRM_ENDPOINT` to `https://www.ingida.com/api/bloom-signup`. Never expose the sync token through a `VITE_` variable.
+The Bloom quiz submits signups to the Rewards app's `/api/bloom-signup` intake endpoint. The endpoint validates the contact details and stores them in the operator CRM with source `bloom`; no separate CRM service or shared token is required.
 
 The rewards-site footer links to `https://bloom.ingida.com`. Add this custom domain to the existing Bloom deployment and configure its DNS as directed by the hosting provider; this keeps the Bloom app and its database intact.
