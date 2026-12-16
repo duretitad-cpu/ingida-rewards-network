@@ -15,6 +15,7 @@ import { Route as OperatorsRouteImport } from './routes/operators'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as QuestRouteImport } from './routes/quest'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ApiBloomSignupRouteImport } from './routes/api.bloom-signup'
 import { Route as NfcCardIdRouteImport } from './routes/nfc.$cardId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiBloomSignupRoute = ApiBloomSignupRouteImport.update({
+  id: '/api/bloom-signup',
+  path: '/api/bloom-signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NfcCardIdRoute = NfcCardIdRouteImport.update({
   id: '/nfc/$cardId',
   path: '/nfc/$cardId',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/quest': typeof QuestRoute
   '/terms': typeof TermsRoute
+  '/api/bloom-signup': typeof ApiBloomSignupRoute
   '/nfc/$cardId': typeof NfcCardIdRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/quest': typeof QuestRoute
   '/terms': typeof TermsRoute
+  '/api/bloom-signup': typeof ApiBloomSignupRoute
   '/nfc/$cardId': typeof NfcCardIdRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/quest': typeof QuestRoute
   '/terms': typeof TermsRoute
+  '/api/bloom-signup': typeof ApiBloomSignupRoute
   '/nfc/$cardId': typeof NfcCardIdRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/quest'
     | '/terms'
+    | '/api/bloom-signup'
     | '/nfc/$cardId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/quest'
     | '/terms'
+    | '/api/bloom-signup'
     | '/nfc/$cardId'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/quest'
     | '/terms'
+    | '/api/bloom-signup'
     | '/nfc/$cardId'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   QuestRoute: typeof QuestRoute
   TermsRoute: typeof TermsRoute
+  ApiBloomSignupRoute: typeof ApiBloomSignupRoute
   NfcCardIdRoute: typeof NfcCardIdRoute
 }
 
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/bloom-signup': {
+      id: '/api/bloom-signup'
+      path: '/api/bloom-signup'
+      fullPath: '/api/bloom-signup'
+      preLoaderRoute: typeof ApiBloomSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nfc/$cardId': {
       id: '/nfc/$cardId'
       path: '/nfc/$cardId'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   QuestRoute: QuestRoute,
   TermsRoute: TermsRoute,
+  ApiBloomSignupRoute: ApiBloomSignupRoute,
   NfcCardIdRoute: NfcCardIdRoute,
 }
 export const routeTree = rootRouteImport
