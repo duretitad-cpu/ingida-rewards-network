@@ -664,7 +664,7 @@ function Footer({ t }: { t: Copy }) {
             <span aria-hidden className="opacity-40">·</span>
             <Link to="/cookies" className="hover:text-foreground">{t === copy.en ? "Cookies" : "ኩኪዎች"}</Link>
             <span aria-hidden className="opacity-40">·</span>
-            <a href="/bloom" className="hover:text-foreground">Bloom</a>
+            <a href="https://bloom.ingida.com" className="hover:text-foreground">Bloom</a>
             <span aria-hidden className="opacity-40">·</span>
             <Link to="/quest" search={{ lang: t === copy.en ? "en" : "am" }} className="hover:text-foreground">{t === copy.en ? "Unfold Your Welcome" : "እንኳን ደህና መጡ"}</Link>
             <span aria-hidden className="opacity-40">·</span>
