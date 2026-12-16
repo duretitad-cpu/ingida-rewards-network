@@ -120,7 +120,7 @@ function AuthForm() {
 
 type Row = { id: string; kind: "wl" | "nfc"; created_at: string; name: string; email: string; phone: string; type: string; source: string; detail: string; notes: string };
 const TYPES = [["member", "User"], ["merchant", "Merchant"], ["stakeholder", "Stakeholder"]] as const;
-const SOURCES: Record<string, string> = { website: "Website", nfc: "NFC", quest: "Quest", other: "Other Links" };
+const SOURCES: Record<string, string> = { website: "Website", nfc: "NFC", quest: "Quest", bloom: "Bloom", other: "Other Links" };
 const inputClass = "w-full min-w-28 border-b border-border bg-transparent px-1 py-1 outline-none focus:border-gold";
 
 function Crm() {
