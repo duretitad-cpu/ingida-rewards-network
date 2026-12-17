@@ -21,3 +21,4 @@
 - The waitlist owner reviews and exports records through Lovable Cloud rather than a public export endpoint; this avoids exposing the CRM without an established owner login.
 - Quest language uses a validated URL search parameter shared by the footer and game; reloads and shared links retain the selected language.
 - Quest signup validates phones through the shared Ethiopian formatter and a matching database RPC; CRM writes and inventory assignment stay atomic and phone-scoped.
+- Bloom signup uses the dedicated database RPC to store flower and answer metadata in CRM notes without returning private contacts.

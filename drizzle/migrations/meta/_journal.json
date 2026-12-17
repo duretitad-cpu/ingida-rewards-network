@@ -99,6 +99,13 @@
       "when": 1796388438628,
       "tag": "0013_prevent_duplicate_quest_claims",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797481576186,
+      "tag": "0014_submit_bloom_signup",
+      "breakpoints": true
     }
   ]
 }

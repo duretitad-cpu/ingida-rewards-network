@@ -373,6 +373,10 @@ export type Database = {
           sticker_title: string
         }[]
       }
+      submit_bloom_signup: {
+        Args: { _answers: Json; _flower: string; _name: string; _phone: string }
+        Returns: boolean
+      }
       submit_early_access: {
         Args: {
           _business_name: string
